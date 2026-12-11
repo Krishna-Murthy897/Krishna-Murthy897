@@ -1,0 +1,98 @@
+
+name: Refresh profile PR statistics
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 2 * * *"
+  push:
+    paths:
+      - "README.md"
+      - ".github/workflows/update-pr-stats.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  update-pr-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch PR statistics
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const fs = require("fs");
+            const username = context.repo.owner;
+            let cursor = null;
+            let prs = [];
+            let hasNextPage = true;
+
+            while (hasNextPage) {
+              const result = await github.graphql(
+                `query($cursor: String) {
+                  search(query: "author:${username} is:pr", type: ISSUE, first: 100, after: $cursor) {
+                    pageInfo { hasNextPage endCursor }
+                    nodes {
+                      ... on PullRequest {
+                        state
+                        reviewDecision
+                        repository { owner { login } }
+                      }
+                    }
+                  }
+                }`,
+                { cursor }
+              );
+
+              prs = prs.concat(result.search.nodes);
+              hasNextPage = result.search.pageInfo.hasNextPage;
+              cursor = result.search.pageInfo.endCursor;
+            }
+
+            const merged = prs.filter(p => p.state === "MERGED").length;
+            const open = prs.filter(p => p.state === "OPEN").length;
+            const approved = prs.filter(p => p.reviewDecision === "APPROVED").length;
+            const external = prs.filter(
+              p => p.state === "MERGED" &&
+              p.repository.owner.login.toLowerCase() !== username.toLowerCase()
+            ).length;
+
+            const table = [
+              "| Contribution metric | Count |",
+              "|:--|--:|",
+              `| **Merged PRs** | \`${merged}\` |`,
+              `| **Open / in-progress PRs** | \`${open}\` |`,
+              `| **Approved PRs** | \`${approved}\` |`,
+              `| **External merged PRs** | \`${external}\` |`
+            ].join("\n");
+
+            const file = "README.md";
+            let content = fs.readFileSync(file, "utf8");
+
+            const updated = content.replace(
+              /<!-- PR_STATS_START -->[\s\S]*?<!-- PR_STATS_END -->/,
+              `<!-- PR_STATS_START -->\n${table}\n<!-- PR_STATS_END -->`
+            );
+
+            if (updated === content) {
+              core.setFailed("PR statistics section not found in README");
+              return;
+            }
+
+            fs.writeFileSync(file, updated);
+
+      - name: Commit updated README
+        run: |
+          if git diff --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "Update PR statistics"
+          git push
