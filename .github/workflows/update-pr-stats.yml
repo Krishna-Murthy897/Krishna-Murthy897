@@ -5,19 +5,18 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "17 2 * * *"
-  push:
-    paths:
-      - "README.md"
-      - ".github/workflows/update-pr-stats.yml"
 
 permissions:
   contents: write
+  pull-requests: read
+  issues: read
 
 jobs:
-  update-pr-stats:
+  update:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Fetch PR statistics
@@ -25,31 +24,42 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
-            const fs = require("fs");
             const username = context.repo.owner;
             let cursor = null;
             let prs = [];
-            let hasNextPage = true;
 
-            while (hasNextPage) {
-              const result = await github.graphql(
-                `query($cursor: String) {
-                  search(query: "author:${username} is:pr", type: ISSUE, first: 100, after: $cursor) {
-                    pageInfo { hasNextPage endCursor }
+            while (true) {
+              const result = await github.graphql(`
+                query($cursor: String) {
+                  search(
+                    query: "author:${username} is:pr"
+                    type: ISSUE
+                    first: 100
+                    after: $cursor
+                  ) {
+                    pageInfo {
+                      hasNextPage
+                      endCursor
+                    }
                     nodes {
                       ... on PullRequest {
                         state
                         reviewDecision
-                        repository { owner { login } }
+                        repository {
+                          owner {
+                            login
+                          }
+                        }
                       }
                     }
                   }
-                }`,
-                { cursor }
-              );
+                }
+              `, { cursor });
 
-              prs = prs.concat(result.search.nodes);
-              hasNextPage = result.search.pageInfo.hasNextPage;
+              prs.push(...result.search.nodes);
+
+              if (!result.search.pageInfo.hasNextPage) break;
+
               cursor = result.search.pageInfo.endCursor;
             }
 
@@ -61,38 +71,40 @@ jobs:
               p.repository.owner.login.toLowerCase() !== username.toLowerCase()
             ).length;
 
-            const table = [
-              "| Contribution metric | Count |",
+            const stats = [
+              "| Metric | Count |",
               "|:--|--:|",
-              `| **Merged PRs** | \`${merged}\` |`,
-              `| **Open / in-progress PRs** | \`${open}\` |`,
-              `| **Approved PRs** | \`${approved}\` |`,
-              `| **External merged PRs** | \`${external}\` |`
+              `| Merged PRs | **${merged}** |`,
+              `| Open / In Progress PRs | **${open}** |`,
+              `| Approved PRs | **${approved}** |`,
+              `| External Merged PRs | **${external}** |`
             ].join("\n");
 
+            const fs = require("fs");
             const file = "README.md";
-            let content = fs.readFileSync(file, "utf8");
+            let readme = fs.readFileSync(file, "utf8");
 
-            const updated = content.replace(
-              /<!-- PR_STATS_START -->[\s\S]*?<!-- PR_STATS_END -->/,
-              `<!-- PR_STATS_START -->\n${table}\n<!-- PR_STATS_END -->`
-            );
+            const start = "<!-- PR_STATS_START -->";
+            const end = "<!-- PR_STATS_END -->";
 
-            if (updated === content) {
-              core.setFailed("PR statistics section not found in README");
+            if (!readme.includes(start) || !readme.includes(end)) {
+              core.setFailed("PR statistics markers missing in README.md");
               return;
             }
 
-            fs.writeFileSync(file, updated);
+            readme = readme.replace(
+              /<!-- PR_STATS_START -->[\s\S]*?<!-- PR_STATS_END -->/,
+              `${start}\n${stats}\n${end}`
+            );
 
-      - name: Commit updated README
+            fs.writeFileSync(file, readme);
+
+      - name: Commit changes
         run: |
-          if git diff --quiet; then
-            echo "No changes"
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
-          git commit -m "Update PR statistics"
-          git push
+          git diff --cached --quiet || (
+            git commit -m "Update PR statistics"
+            git push
+          )
