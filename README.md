@@ -1,90 +1,178 @@
+
 <div align="center">
-Hey, I'm Krishna Murthy K 👋
-ECE Student | Embedded Systems | Software Development | AI/ML
-I enjoy exploring the intersection of electronics, software, and intelligent systems — learning by building, experimenting, and contributing.
-![GitHub](https://img.shields.io/badge/GitHub-Krishna--Murthy897-181717?style=for-the-badge&logo=github)
-![Profile Views](https://komarev.com/ghpvc/?username=Krishna-Murthy897&style=for-the-badge&color=blueviolet)
+
+<img src="https://capsule-render.vercel.app/api?type=waving&height=210&color=0:101827,45:123B5D,100:087E8B&text=KRISHNA%20MURTHY&fontSize=46&fontColor=FFFFFF&fontAlignY=38&desc=ECE%20STUDENT%20%7C%20EMBEDDED%20SYSTEMS%20%7C%20SOFTWARE%20%7C%20AI%2FML&descSize=14&descAlignY=60&animation=fadeIn" width="100%" />
+
+<a href="https://readme-typing-svg.demolab.com">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=2800&pause=900&color=38BDF8&center=true&vCenter=true&width=720&lines=Electronics+meets+Software;Building+%7C+Breaking+%7C+Learning;Embedded+Systems+%E2%80%A2+AI%2FML+%E2%80%A2+Problem+Solving" alt="Typing intro" />
+</a>
+
+<br/>
+
+<a href="https://github.com/Krishna-Murthy897"><img src="https://img.shields.io/badge/GitHub-Krishna--Murthy897-111827?style=for-the-badge&logo=github&logoColor=white" /></a>
+<img src="https://komarev.com/ghpvc/?username=Krishna-Murthy897&style=for-the-badge&color=0E7490&label=PROFILE+VIEWS" alt="Profile views" />
+
 </div>
+
 ---
-🚀 About Me
-🎓 Electronics and Communication Engineering student
-💻 Exploring software development, problem solving, and AI/ML
-⚡ Interested in embedded systems, microcontrollers, and electronics
-🌱 Currently strengthening my skills in C, Python, Java, SQL, and STM32
-🤝 Interested in collaborative projects and open-source contributions
+
+## 👨‍💻 About Me
+
+```python
+class Developer:
+    name = "Krishna Murthy K"
+    role = "ECE Student"
+    interests = [
+        "Embedded Systems",
+        "Software Development",
+        "Artificial Intelligence & ML",
+        "Electronics and IoT"
+    ]
+    currently_learning = ["Java", "DSA", "STM32", "Machine Learning"]
+
+    def motto(self):
+        return "Learn deeply. Build practically. Improve continuously."
+```
+
+- 🎓 Electronics and Communication Engineering student.
+- ⚡ Interested in connecting **electronics, firmware and software**.
+- 💻 Practising C, Python, Java and problem-solving.
+- 🤖 Exploring machine learning and practical AI applications.
+- 🤝 Open to learning with developers and contributing to open source.
+
 ---
-🧰 Tech Stack & Tools
+
+## 🧰 Tech Stack
+
 <div align="center">
-![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
-![Google Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=black)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
-![STM32](https://img.shields.io/badge/STM32-03234B?style=for-the-badge&logo=stmicroelectronics&logoColor=white)
-![Arduino](https://img.shields.io/badge/Arduino-00979D?style=for-the-badge&logo=arduino&logoColor=white)
+
+**Programming Languages**
+
+<img src="https://skillicons.dev/icons?i=c,python,java,mysql&theme=dark" />
+
+**Embedded Systems & Electronics**
+
+<img src="https://skillicons.dev/icons?i=arduino&theme=dark" />
+<img src="https://img.shields.io/badge/STM32-03234B?style=for-the-badge&logo=stmicroelectronics&logoColor=white" />
+<img src="https://img.shields.io/badge/Embedded%20C-00599C?style=for-the-badge&logo=c&logoColor=white" />
+
+**AI / ML & Data**
+
+<img src="https://skillicons.dev/icons?i=python&theme=dark" />
+<img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" />
+<img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" />
+<img src="https://img.shields.io/badge/Scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" />
+
+**Tools & Platforms**
+
+<img src="https://skillicons.dev/icons?i=git,github,vscode,linux&theme=dark" />
+<img src="https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white" />
+
 </div>
+
 ---
-🏗️ Featured Projects
-<table>
-<tr>
-<td width="50%" valign="top">
-🌧️ Rainfall Prediction using ML
-A machine learning project that explores rainfall prediction using weather parameters.
-Linear Regression
-Random Forest
-Pandas, NumPy, Matplotlib
-Scikit-learn
-![View Repository](https://img.shields.io/badge/View-Repository-blue?style=flat-square&logo=github)
-</td>
-<td width="50%" valign="top">
-🚛 Truxify
-An open-source logistics platform focused on connecting manufacturers and truck drivers.
-Flutter-based applications
-ML-powered logistics concepts
-Blockchain-backed workflows
-Open-source collaboration
-![View Repository](https://img.shields.io/badge/View-Repository-blue?style=flat-square&logo=github)
-</td>
-</tr>
-</table>
----
-📊 GitHub Statistics
+
+## 🚀 Featured Projects
+
 <div align="center">
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=Krishna-Murthy897&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github" alt="Krishna's GitHub stats" />
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Krishna-Murthy897&layout=compact&theme=tokyonight&hide_border=true" alt="Top languages" />
-<img width="70%" src="https://streak-stats.demolab.com?user=Krishna-Murthy897&theme=tokyonight&hide_border=true" alt="GitHub streak" />
+
+<a href="https://github.com/Krishna-Murthy897/Rainfall-Prediction-ML">
+  <img src="https://github-readme-stats.vercel.app/api/pin/?username=Krishna-Murthy897&repo=Rainfall-Prediction-ML&theme=tokyonight&hide_border=true" alt="Rainfall Prediction ML repository card" />
+</a>
+<a href="https://github.com/Krishna-Murthy897/Truxify">
+  <img src="https://github-readme-stats.vercel.app/api/pin/?username=Krishna-Murthy897&repo=Truxify&theme=tokyonight&hide_border=true" alt="Truxify repository card" />
+</a>
+
 </div>
+
+- **Rainfall Prediction ML** — Machine-learning project exploring rainfall prediction with regression models.
+- **Truxify** — Forked open-source Flutter logistics platform.
+
 ---
-📈 Contribution Activity
+
+## 🌱 Currently Learning
+
+| Area | Focus |
+|---|---|
+| Embedded Systems | STM32, microcontroller peripherals, firmware development |
+| Programming | Java, C and Python |
+| Problem Solving | Data Structures and Algorithms |
+| AI / ML | ML fundamentals and practical model building |
+| Open Source | Git, GitHub workflow, issues and pull requests |
+
+---
+
+## 🏆 Open Source Contributions
+
 <div align="center">
-![Krishna's github activity graph](https://github-readme-activity-graph.vercel.app/graph?username=Krishna-Murthy897&theme=tokyo-night&hide_border=true)
+
+<img src="https://img.shields.io/badge/PR%20ACTIVITY-LIVE%20FROM%20GITHUB%20API-0E7490?style=for-the-badge&logo=github&logoColor=white" />
+
 </div>
----
-🐍 Contribution Snake
-> This animation needs the GitHub Actions workflow shown in the setup instructions below.
+
+These numbers are refreshed automatically by GitHub Actions from pull requests authored by this account in public repositories.
+
+<!-- PR_STATS_START -->
+| Contribution Metric | Count |
+|:--|--:|
+| **Merged PRs** | `Updating…` |
+| **Open / In Progress PRs** | `Updating…` |
+| **Approved PRs** | `Updating…` |
+| **External Merged PRs** | `Updating…` |
+<!-- PR_STATS_END -->
+
+<sub>Definitions: Merged = pull requests merged; Open = pull requests still open; Approved = PRs whose latest review decision is APPROVED; External merged = merged PRs in repositories not owned by this account. Counts cover public PRs authored by this GitHub account.</sub>
+
 <div align="center">
-![Contribution snake](https://raw.githubusercontent.com/Krishna-Murthy897/Krishna-Murthy897/output/github-contribution-grid-snake-dark.svg)
+
+<a href="https://github.com/Krishna-Murthy897?tab=pull-requests">
+  <img src="https://img.shields.io/badge/VIEW-MY%20PULL%20REQUESTS-238636?style=for-the-badge&logo=github" />
+</a>
+<a href="https://github.com/pulls?q=is%3Apr+author%3AKrishna-Murthy897">
+  <img src="https://img.shields.io/badge/VIEW-ALL%20AUTHORED%20PRs-1F6FEB?style=for-the-badge&logo=github" />
+</a>
+
 </div>
+
 ---
-🏆 Open Source Contributions
+
+## 📊 GitHub Stats
+
 <div align="center">
-![Pull Requests](https://img.shields.io/badge/Open%20Source-Contributor-2ea44f?style=for-the-badge&logo=github)
-![Repositories](https://img.shields.io/badge/Public%20Repositories-Explore-blue?style=for-the-badge&logo=github)
-Learning, collaborating, and contributing to the open-source community.
+
+<img height="175" src="https://github-readme-stats.vercel.app/api?username=Krishna-Murthy897&show_icons=true&include_all_commits=true&rank_icon=github&hide_border=true&bg_color=0D1117&title_color=38BDF8&icon_color=38BDF8&text_color=C9D1D9" alt="GitHub stats" />
+<img height="175" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Krishna-Murthy897&layout=compact&hide_border=true&bg_color=0D1117&title_color=38BDF8&text_color=C9D1D9" alt="Most used languages" />
+
 </div>
+
 ---
-🎯 Current Focus
-Strengthening Data Structures and Algorithms
-Building practical embedded systems projects
-Learning and experimenting with machine learning
-Improving software development fundamentals
-Making meaningful open-source contributions
----
+
+## 🔥 GitHub Streak
+
 <div align="center">
-💬 Let's Connect
-![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github)
-"Build. Learn. Improve. Repeat."
+
+<img src="https://streak-stats.demolab.com?user=Krishna-Murthy897&theme=tokyonight&hide_border=true&background=0D1117&ring=38BDF8&fire=F59E0B&currStreakLabel=38BDF8" alt="GitHub streak" />
+
+</div>
+
+---
+
+## 📬 Connect With Me
+
+<div align="center">
+
+<a href="https://github.com/Krishna-Murthy897">
+  <img src="https://img.shields.io/badge/GitHub-Follow%20my%20work-181717?style=for-the-badge&logo=github&logoColor=white" />
+</a>
+
+<br/><br/>
+
+**Interested in embedded systems, software, AI/ML or open-source collaboration? Let's connect.**
+
+<br/>
+
+*“Learn deeply. Build things that matter.”*
+
+<img src="https://capsule-render.vercel.app/api?type=waving&height=115&section=footer&color=0:101827,45:123B5D,100:087E8B" width="100%" />
+
 </div>
