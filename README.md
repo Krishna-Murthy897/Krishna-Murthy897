@@ -113,12 +113,12 @@ class Developer:
 These numbers are refreshed automatically by GitHub Actions from pull requests authored by this account in public repositories.
 
 <!-- PR_STATS_START -->
-| Contribution Metric | Count |
+| Metric | Count |
 |:--|--:|
-| **Merged PRs** | `Updating…` |
-| **Open / In Progress PRs** | `Updating…` |
-| **Approved PRs** | `Updating…` |
-| **External Merged PRs** | `Updating…` |
+| Merged PRs | **9** |
+| Open / In Progress PRs | **6** |
+| Approved PRs | **0** |
+| External Merged PRs | **9** |
 <!-- PR_STATS_END -->
 
 <sub>Definitions: Merged = pull requests merged; Open = pull requests still open; Approved = PRs whose latest review decision is APPROVED; External merged = merged PRs in repositories not owned by this account. Counts cover public PRs authored by this GitHub account.</sub>
